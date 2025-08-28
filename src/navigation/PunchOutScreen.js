@@ -42,15 +42,15 @@ const PunchOutScreen = ({ route, navigation }) => {
 
     if (selfieUri) {
       let uploadUri = selfieUri.startsWith('file://') ? selfieUri : `file://${selfieUri}`;
-      data.append('photo_check_in', {
+      data.append('photo_check_out', {
         uri: uploadUri,
         type: 'image/jpeg',
         name: 'selfie.jpg',
       });
     }
 
-    data.append('check_in_lat', location.latitude.toString());
-    data.append('check_in_long', location.longitude.toString());
+    data.append('check_out_lat', location.latitude.toString());
+    data.append('check_out_long', location.longitude.toString());
     data.append('dateTime', dateTime);
     data.append('authorized', authorized);
 

@@ -12,6 +12,7 @@ import LocationScreen from './LocationScreen.js';
 import LocationScreenPO from './LocationScreenpo.js';
 import SelfieScreen from './SelfieScreen.js';
 import CDR from '../screens/CDR.js';
+import SelfieScreenpo from './SelfieScreenpo.js';
 
 const Stack = createNativeStackNavigator();
 
@@ -26,6 +27,7 @@ const AppNavigator = () => {
        <Stack.Screen name="Location" component={LocationScreen} />
           <Stack.Screen name="Locationpo" component={LocationScreenPO} />
         <Stack.Screen name="Selfie" component={SelfieScreen} />
+        <Stack.Screen name="Selfiepo" component={SelfieScreenpo} />
         <Stack.Screen name="CDR" component={CDR} />
         
          

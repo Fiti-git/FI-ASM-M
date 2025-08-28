@@ -1,8 +1,18 @@
 import React, { useState, useCallback } from 'react';
-import { View, Text, TextInput, TouchableOpacity, StyleSheet, ActivityIndicator, ImageBackground, Alert } from 'react-native';
+import {
+  View,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  StyleSheet,
+  ActivityIndicator,
+  ImageBackground,
+  Modal,
+  Pressable,
+} from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import Icon from 'react-native-vector-icons/MaterialIcons'; 
+import Icon from 'react-native-vector-icons/MaterialIcons';
 import axios from 'axios';
 
 const LoginScreen = () => {
@@ -11,9 +21,9 @@ const LoginScreen = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [showMenu, setShowMenu] = useState(false);
+  const [helpModalVisible, setHelpModalVisible] = useState(false);
   const navigation = useNavigation();
 
-  // ✅ Manual JWT decoder
   const decodeJWT = (token) => {
     try {
       const base64Url = token.split('.')[1];
@@ -36,24 +46,25 @@ const LoginScreen = () => {
     setError('');
 
     try {
-      const response = await axios.post('http://139.59.243.2:8000/api/token/', {
-        username,
-        password,
-      },{ timeout: 10000 });
+      const response = await axios.post(
+        'http://139.59.243.2:8000/api/token/',
+        {
+          username,
+          password,
+        },
+        { timeout: 10000 }
+      );
 
       if (response.status === 200) {
         const accessToken = response.data.access;
         const refreshToken = response.data.refresh;
 
-        // Store tokens securely
         await AsyncStorage.setItem('accessToken', accessToken);
         await AsyncStorage.setItem('refreshToken', refreshToken);
 
-        // Decode access token
         const decoded = decodeJWT(accessToken);
         console.log('Decoded JWT:', decoded);
 
-        // Navigate to Home screen with user info from token
         navigation.reset({
           index: 0,
           routes: [
@@ -84,23 +95,27 @@ const LoginScreen = () => {
   }, [username, password, navigation]);
 
   const toggleMenu = useCallback(() => {
-    setShowMenu(prevShowMenu => !prevShowMenu);
+    setShowMenu((prev) => !prev);
   }, []);
 
   const showHelpInfo = useCallback(() => {
-    Alert.alert('Help', 'Phone: 0767032122\nWebsite: fathitech.com.lk');
+    setHelpModalVisible(true);
   }, []);
+
+  const closeHelpModal = () => setHelpModalVisible(false);
 
   const isLoginButtonDisabled = !username || !password || loading;
 
   return (
     <ImageBackground
-      source={{ uri: 'https://images.unsplash.com/photo-1600614550174-f85c0cbe6ee8?q=80&w=1972&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D' }}
+      source={{
+        uri: 'https://images.unsplash.com/photo-1600614550174-f85c0cbe6ee8?q=80&w=1972&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+      }}
       style={styles.backgroundImage}
       imageStyle={styles.backgroundImageStyle}
     >
       <TouchableOpacity style={styles.menuIcon} onPress={toggleMenu}>
-        <Icon name="facebook" size={30} color="black" />
+        <Icon name="bars" size={30} color="white" />
       </TouchableOpacity>
 
       {showMenu && (
@@ -137,15 +152,48 @@ const LoginScreen = () => {
           <ActivityIndicator size="large" color="#3498db" />
         ) : (
           <TouchableOpacity
-            style={[styles.button, { backgroundColor: isLoginButtonDisabled ? '#b0bec5' : '#3498db' }]}
+            style={[
+              styles.button,
+              { backgroundColor: isLoginButtonDisabled ? '#b0bec5' : '#3498db' },
+            ]}
             onPress={handleLogin}
             disabled={isLoginButtonDisabled}
           >
-            
             <Text style={styles.buttonText}>Login</Text>
           </TouchableOpacity>
         )}
       </View>
+
+      {/* ✅ Help Modal */}
+      <Modal
+        animationType="slide"
+        transparent={true}
+        visible={helpModalVisible}
+        onRequestClose={closeHelpModal}
+      >
+        <View style={styles.modalOverlay}>
+          <View style={styles.modalContent}>
+            <View style={styles.modalHeader}>
+              <Text style={styles.modalTitle}>Need Help?</Text>
+              <Pressable onPress={closeHelpModal}>
+            
+              </Pressable>
+            </View>
+
+            <View style={styles.modalBody}>
+              
+              <Text style={styles.modalText}>Phone: 0767032122</Text>
+
+              
+              <Text style={styles.modalText}>Website: fiti.solutions</Text>
+            </View>
+
+            <TouchableOpacity style={styles.modalButton} onPress={closeHelpModal}>
+              <Text style={styles.modalButtonText}>Close</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      </Modal>
     </ImageBackground>
   );
 };
@@ -189,7 +237,7 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     fontSize: 16,
     color: '#fff',
-    backgroundColor: 'rgba(255, 255, 255, 0.8)', // Semi-transparent input background
+    backgroundColor: 'rgba(255, 255, 255, 0.8)',
   },
   errorText: {
     color: 'red',
@@ -199,7 +247,6 @@ const styles = StyleSheet.create({
   button: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#3498db',
     borderRadius: 10,
     padding: 15,
     marginBottom: 15,
@@ -236,6 +283,49 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     paddingHorizontal: 20,
     color: '#1976d2',
+  },
+  modalOverlay: {
+    flex: 1,
+    backgroundColor: 'rgba(0, 0, 0, 0.5)',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  modalContent: {
+    backgroundColor: '#fff',
+    borderRadius: 12,
+    padding: 20,
+    width: '80%',
+    elevation: 10,
+  },
+  modalHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 10,
+  },
+  modalTitle: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    color: '#333',
+  },
+  modalBody: {
+    marginVertical: 15,
+  },
+  modalText: {
+    fontSize: 16,
+    color: '#555',
+    marginTop: 5,
+  },
+  modalButton: {
+    backgroundColor: '#3498db',
+    borderRadius: 8,
+    padding: 12,
+    alignItems: 'center',
+    marginTop: 10,
+  },
+  modalButtonText: {
+    color: '#fff',
+    fontSize: 16,
   },
 });
 

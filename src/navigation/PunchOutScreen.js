@@ -78,7 +78,7 @@ const PunchOutScreen = ({ route, navigation }) => {
     } catch (error) {
       Alert.alert('Failed to punch-in', error.message);
       setSelfieUri(null);
-      navigation.navigate('Location');
+      navigation.navigate('Locationpo');
       return null;
     } finally {
       setLoading(false);

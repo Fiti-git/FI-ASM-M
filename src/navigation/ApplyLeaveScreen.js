@@ -38,7 +38,7 @@ const ApplyLeaveScreen = () => {
           const token = await AsyncStorage.getItem('accessToken');
           if (!token) return Alert.alert('Error', 'You must be logged in.');
 
-          const response = await fetch('http://139.59.243.2:8000/api/attendance/pendingleave/', {
+          const response = await fetch('http://64.227.183.23:8000/api/attendance/pendingleave/', {
             headers: { 'Authorization': 'Bearer ' + token },
           });
 
@@ -122,7 +122,7 @@ const ApplyLeaveScreen = () => {
 
     try {
       setLoading(true);
-      const response = await fetch('http://139.59.243.2:8000/api/attendance/applyleave/', {
+      const response = await fetch('http://64.227.183.23:8000/api/attendance/applyleave/', {
         method: 'POST',
         headers: {
           'Authorization': 'Bearer ' + token,

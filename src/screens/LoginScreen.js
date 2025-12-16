@@ -47,7 +47,7 @@ const LoginScreen = () => {
 
     try {
       const response = await axios.post(
-        'http://139.59.243.2:8000/api/token/',
+        'http://64.227.183.23:8000/api/token/',
         {
           username,
           password,

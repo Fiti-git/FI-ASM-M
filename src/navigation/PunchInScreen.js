@@ -48,7 +48,7 @@ const PunchInScreen = ({ route, navigation }) => {
     data.append('dateTime', dateTime);
     data.append('authorized', authorized);
 
-    const apiUrl = 'http://64.227.183.23:8000/api/attendance/punch-in/';
+    const apiUrl = 'http://123.231.60.24:1605/api/attendance/punch-in/';
 
     try {
       setLoading(true);

@@ -45,8 +45,8 @@ const LeaveScreen = () => {
   };
 
   useEffect(() => {
-    fetchData('http://64.227.183.23:8000/api/attendance/myleaverequests/', setleaveHistoryData);
-    fetchData('http://64.227.183.23:8000/api/attendance/pendingleave/', setremaingleave);
+    fetchData('http://123.231.60.24:1605/api/attendance/myleaverequests/', setleaveHistoryData);
+    fetchData('http://123.231.60.24:1605/api/attendance/pendingleave/', setremaingleave);
   }, []);
 
   const renderLeaveItem = ({ item }) => (
